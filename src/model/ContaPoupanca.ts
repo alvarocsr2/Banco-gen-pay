@@ -2,7 +2,7 @@ import { Conta } from "./Conta";
 import { colors } from "../util/Colors";
 
 export class ContaPoupanca extends Conta {
-  private _data: string;
+  private _data: number;
 
   constructor(
     numero: number,
@@ -10,7 +10,7 @@ export class ContaPoupanca extends Conta {
     titular: string,
     tipo: number,
     saldo: number,
-    data: string,
+    data: number,
   ) {
     super(numero, agencia, titular, tipo, saldo);
     this._data = data;
@@ -18,17 +18,17 @@ export class ContaPoupanca extends Conta {
 
   /**
    * Getter data
-   * @return {string}
+   * @return {number}
    */
-  public get data(): string {
+  public get data(): number {
     return this._data;
   }
 
   /**
    * Setter data
-   * @param {string} value
+   * @param {number} value
    */
-  public set data(value: string) {
+  public set data(value: number) {
     this._data = value;
   }
 
