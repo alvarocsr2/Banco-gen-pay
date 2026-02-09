@@ -3,6 +3,7 @@ import { Input } from "./src/util/Input";
 import { ContaCorrente } from "./src/model/ContaCorrente";
 import { ContaPoupanca } from "./src/model/ContaPoupanca";
 import { ContaController } from "./src/controller/ContaController";
+import { formatarMoeda } from "./src/util/Currency";
 // Criar um Objeto Global da Classe ContaController
 const contas = new ContaController();
 
@@ -242,19 +243,30 @@ export function main() {
           titular = entrada.trim() === "" ? titular : entrada;
 
           // Atualização do Saldo
-          console.log(`\n Saldo Atual: ${saldo}`);
+          console.log(`\n Saldo Atual: ${formatarMoeda(saldo)}`);
           console.log("Digite o valor do novo saldo \n (Pressione ENTER para manter o valor atual");
-          entrada = Input.question("");
+          saldo = Input.questionFloat("",{defaultInput : saldo});
 
-          saldo = entrada.trim() === "" ? saldo : parseFloat(entrada.replace(",", "."));
+          // saldo = entrada.trim() === "" ? saldo : parseFloat(entrada.replace(",", "."));
 
           // Atualização do Tipo
           switch(tipo){
             case 1: { //Conta Corrente
+                /**
+                 * Como o objeto 'conta' é do tipo genérico Conta, 
+                 * precisamos converter o objeto (casting) para o tipo 
+                 * ContaCorrente.
+                 * Isso é necessário porque apenas a classe ContaCorrente 
+                 * possui o atributo 'limite'.
+                 * Após o casting, conseguimos acessar o atributo limite.
+                 * O mesmo será feito com o atributo aniversario da classe
+                 * ContPoupanca
+                 */
                let limite: number = (conta as ContaCorrente).limite;
 
                //Atualização do limite
-               console.log(`\n Limite Atual: ${limite}`);
+
+               console.log(`\n Limite Atual: ${formatarMoeda(limite)}`);
                console.log("Digite o valor do novo limite \n (Pressione Enter para manter o valor atual");
                let entrada = Input.question("");
 
